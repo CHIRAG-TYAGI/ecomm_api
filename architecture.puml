@@ -1,0 +1,62 @@
+@startuml Architecture
+
+skinparam componentStyle uml2
+
+actor Client
+cloud "External Systems" {
+    [Payment Gateway]
+}
+
+package "FastAPI Application" {
+    [API Gateway] as gateway
+    
+    package "API Layer" {
+        [Products API] as productsApi
+        [Orders API] as ordersApi
+        [Webhook API] as webhookApi
+    }
+    
+    package "Service Layer" {
+        [Product Service] as productService
+        [Order Service] as orderService
+    }
+    
+    package "Repository Layer" {
+        database "In-Memory Storage" {
+            [Product Repository] as productRepo
+            [Order Repository] as orderRepo
+        }
+    }
+    
+    package "Models" {
+        [Product Models] as productModel
+        [Order Models] as orderModel
+    }
+}
+
+' External connections
+Client --> gateway
+[Payment Gateway] --> webhookApi
+
+' API Layer connections
+gateway --> productsApi
+gateway --> ordersApi
+gateway --> webhookApi
+
+' Service Layer connections
+productsApi --> productService
+ordersApi --> orderService
+webhookApi --> orderService
+
+' Repository Layer connections
+productService --> productRepo
+orderService --> orderRepo
+orderService --> productService
+
+' Model connections
+productService ..> productModel
+orderService ..> orderModel
+productsApi ..> productModel
+ordersApi ..> orderModel
+
+@enduml
