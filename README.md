@@ -2,6 +2,32 @@
 
 A microservices-based e-commerce API built with FastAPI, featuring product management, order processing, and payment webhook integration.
 
+## Deployment on Render
+
+### Prerequisites
+- A [Render](https://render.com) account
+- Your code pushed to GitHub
+
+### Deployment Steps
+
+1. Go to [Render Dashboard](https://dashboard.render.com)
+2. Click "New +" and select "Web Service"
+3. Connect your GitHub repository
+4. Configure the service with:
+   - Name: `ecomm-api` (or your preferred name)
+   - Environment: `Python 3`
+   - Build Command: `pip install -r requirements.txt`
+   - Start Command: `uvicorn src.main:app --host 0.0.0.0 --port $PORT`
+   - Plan: Choose your preferred plan (Free tier is available)
+
+After deployment, your API will be accessible at the URL provided by Render (typically `https://your-app-name.onrender.com`).
+
+### Key Differences from Local Setup
+- Uses `0.0.0.0` instead of `127.0.0.1` to allow external connections
+- Uses `$PORT` environment variable provided by Render
+- Production mode (no auto-reload)
+- Automatic HTTPS/SSL provided by Render
+
 ## Getting Started
 
 ### Prerequisites
