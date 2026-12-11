@@ -1,6 +1,17 @@
-# E-Commerce API with FastAPI
+# E-Commerce Microservices API (FastAPI)
 
-A microservices-based e-commerce API built with FastAPI, featuring product management, order processing, and payment webhook integration.
+A modular, microservices-oriented e-commerce backend built with **FastAPI**, covering product inventory management, order processing, payment webhook integration, and automated API testing.
+
+## Architecture & Documentation
+- System architecture blueprint: [`ArchitectureDiagram.pdf`](./ArchitectureDiagram.pdf) & [`architecture.puml`](./architecture.puml)
+- Extended engineering docs: [`DOCUMENTATION.md`](./DOCUMENTATION.md)
+- Design notes: [`microservices_design.ipynb`](./microservices_design.ipynb)
+
+## Core Capabilities
+- **Product Catalog Service:** Create, query, and manage SKU pricing & stock levels (`POST /products`)
+- **Order Processing:** Validated order creation and inventory-linked state updates (`POST /orders`)
+- **Payment Webhooks:** Webhook handler integration for asynchronous payment confirmation
+- **Interactive API Docs:** Built-in Swagger UI (`/docs`) and ReDoc (`/redoc`)
 
 ## Deployment on Render
 
