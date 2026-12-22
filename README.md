@@ -1,5 +1,8 @@
 # E-Commerce Microservices API (FastAPI)
 
+[![CI](https://github.com/CHIRAG-TYAGI/ecomm_api/actions/workflows/ci.yml/badge.svg)](https://github.com/CHIRAG-TYAGI/ecomm_api/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+
 A modular, microservices-oriented e-commerce backend built with **FastAPI**, covering product inventory management, order processing, payment webhook integration, and automated API testing.
 
 ## Architecture & Documentation

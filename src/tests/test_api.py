@@ -2,12 +2,12 @@ from fastapi.testclient import TestClient
 import pytest
 import sys
 import os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
 
-from main import app
-from models.product import ProductCreate
-from models.order import OrderCreate, OrderStatus
-from dependencies import product_service, order_service
+from src.main import app
+from src.models.product import ProductCreate
+from src.models.order import OrderCreate, OrderStatus
+from src.dependencies import product_service, order_service
 
 client = TestClient(app)
 
