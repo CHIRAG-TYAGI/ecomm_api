@@ -8,15 +8,16 @@ from .repositories.order import OrderRepository
 product_repo = ProductRepository()
 order_repo = OrderRepository()
 
-# Service instances with shared repositories
+# Singleton service instances sharing repositories, locks, and idempotency store
 product_service = ProductService(product_repo)
 order_service = OrderService(order_repo, product_repo)
 
-# Dependency injection
-def get_product_service():
+
+def get_product_service() -> ProductService:
     return product_service
 
+
 def get_order_service(
-    product_service: ProductService = Depends(get_product_service)
-):
-    return OrderService(order_repo, product_service.repository)
+    product_service: ProductService = Depends(get_product_service),
+) -> OrderService:
+    return order_service
